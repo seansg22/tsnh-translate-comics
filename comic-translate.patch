@@ -1,0 +1,14 @@
+diff --git a/modules/utils/translator_utils.py b/modules/utils/translator_utils.py
+index eff8575..83bc876 100644
+--- a/modules/utils/translator_utils.py
++++ b/modules/utils/translator_utils.py
+@@ -47,7 +47,8 @@ def set_texts_from_json(blk_list: list[TextBlock], json_string: str):
+     if match:
+         # Extract the JSON string from the matched regular expression
+         json_string = match.group(0)
+-        translation_dict = json.loads(json_string)
++        # local patch: ignore any trailing text the LLM adds after the JSON object
++        translation_dict, _ = json.JSONDecoder().raw_decode(json_string)
+         
+         for idx, blk in enumerate(blk_list):
+             block_key = f"block_{idx}"
